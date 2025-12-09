@@ -21,7 +21,7 @@ export class UserController {
     return this.userService.findById(id);
   }
 
-  @Get('/email')
+  @Get('/email/:email')
   async findByEmail(@Param('email') email: string) {
     return this.userService.findByEmail(email);
   }
