@@ -1,73 +1,167 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="200" alt="Nest Logo" /></a>
-</p>
+# 🎣 PhishTrap — Plataforma de Simulação e Detecção de Phishing
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+PhishTrap é uma plataforma moderna para **simulação de ataques de phishing**, criada para avaliar a vulnerabilidade de usuários dentro de uma organização.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://coveralls.io/github/nestjs/nest?branch=master" target="_blank"><img src="https://coveralls.io/repos/github/nestjs/nest/badge.svg?branch=master#9" alt="Coverage" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+Desenvolvida com foco em **segurança corporativa**, **escalabilidade** e **arquitetura limpa**, ela permite:
 
-## Description
+- Criar campanhas de phishing personalizadas
+- Enviar e-mails simulados para colaboradores
+- Rastrear aberturas, cliques e respostas
+- Medir a maturidade de segurança da empresa
+- Gerenciar múltiplos clientes (multi-tenant)
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+Este projeto está sendo construído como parte do meu portfólio profissional, aplicando práticas reais do mercado de cibersegurança e backend moderno.
 
-## Installation
+---
+
+## 🛠️ **Tecnologias Principais**
+
+- **NestJS** — arquitetura modular e escalável
+- **Prisma 7** — ORM moderno com tipagem total
+- **PostgreSQL** — banco relacional robusto
+- **JWT (Auth)** — autenticação segura com roles e tenants
+- **Docker** — ambiente isolado para dev e produção
+- **PassportJS** — estratégia JWT para rotas protegidas
+- **BCrypt** — hashing seguro de senhas
+
+---
+
+## 🔐 **Funcionalidades Implementadas (até agora)**
+
+### ✔ **Multi-Tenant completo**
+
+- Cada empresa possui seus próprios usuários, campanhas e dados
+- Isolamento total entre ambientes
+
+### ✔ **Sistema de Usuários (Users Module)**
+
+- Criação de usuários atrelados a um tenant
+- Hash seguro de senha
+- Roles: `ADMIN` e `USER`
+
+### ✔ **Autenticação Profissional (Auth Module)**
+
+- Login com JWT
+- Payload com:
+  - `sub` (id do usuário)
+  - `role`
+  - `tenantId`
+- Rota protegida `/auth/me`
+- Guard + Strategy + Decorator `@GetUser()`
+
+### ✔ **Infra Backend**
+
+- Prisma configurado com adapter PostgreSQL
+- Docker + docker-compose
+- Estrutura modular limpa
+
+---
+
+## 📦 **Instalação e Uso**
+
+### 1️⃣ Clone o projeto
 
 ```bash
-$ pnpm install
+git clone https://github.com/suaconta/phishtrap-api.git
+cd phishtrap-api
+2️⃣ Instale dependências
+bash
+Copiar código
+pnpm install
+3️⃣ Configure o ambiente .env
+Crie um arquivo .env na raiz:
+
+env
+Copiar código
+DATABASE_URL=postgresql://postgres:postgres@localhost:5433/phishtrap
+JWT_SECRET=supersecretkey
+4️⃣ Suba o ambiente com Docker
+bash
+Copiar código
+docker compose up -d
+5️⃣ Rode as migrations
+bash
+Copiar código
+npx prisma migrate dev
+6️⃣ Inicie o servidor
+bash
+Copiar código
+pnpm start:dev
+📂 Estrutura do Projeto
+pgsql
+Copiar código
+src/
+ ├── auth/
+ │    ├── auth.controller.ts
+ │    ├── auth.service.ts
+ │    ├── jwt.strategy.ts
+ │    ├── jwt-auth.guard.ts
+ │    └── get-user.decorator.ts
+ ├── user/
+ ├── tenants/
+ ├── core/
+ │    └── prisma/
+ │          ├── prisma.service.ts
+ │          └── prisma.module.ts
+Essa estrutura permite:
+
+Separação de responsabilidades
+
+Testabilidade
+
+Evolução modular (fácil criar Campaigns, Tracking, etc.)
+
+🎯 Próximos Passos do Projeto
+🔜 Módulo de Campanhas
+Criar campanhas
+
+Enviar e-mails simulados
+
+Templates customizáveis
+
+🔜 Tracking de Phishing
+Registrar abertura do e-mail
+
+Registrar clique em link
+
+Registrar submissão de senha (simulada)
+
+Registrar velocidade de resposta
+
+🔜 Dashboard de Resultados
+Taxa de abertura
+
+Taxa de clique
+
+Usuários vulneráveis
+
+Comparativos por campanha
+
+🔜 CI/CD
+GitHub Actions (pipeline de testes + build)
+
+Docker build automático
+
+Deploy automático
+
+🎓 Objetivo do Projeto (Portfólio)
+Este projeto está sendo desenvolvido como exercício prático de:
+
+Arquitetura profissional NestJS
+
+Aplicação real de conceitos de cibersegurança
+
+Multi-tenant com autenticação e isolamento
+
+Qualidade de código, testes e escalabilidade
+
+Uso de ferramentas modernas (Prisma, Docker, JWT, etc.)
+
+É parte do meu caminho para evoluir como Dev Backend com foco em Segurança.
+
+🤝 Contribuições
+Este projeto ainda está em desenvolvimento, mas sugestões e ideias são bem-vindas.
+
+📄 Licença
+MIT — fique à vontade para estudar, forkar ou evoluir o projeto.
 ```
-
-## Running the app
-
-```bash
-# development
-$ pnpm run start
-
-# watch mode
-$ pnpm run start:dev
-
-# production mode
-$ pnpm run start:prod
-```
-
-## Test
-
-```bash
-# unit tests
-$ pnpm run test
-
-# e2e tests
-$ pnpm run test:e2e
-
-# test coverage
-$ pnpm run test:cov
-```
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://kamilmysliwiec.com)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](LICENSE).
